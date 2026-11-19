@@ -183,11 +183,11 @@ persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"
     ctrl-alt-right =  ['move-node-to-workspace 1 --focus-follows-window', 'fullscreen off' , 'move right']
     ctrl-alt-up =  ['move-node-to-workspace 1 --focus-follows-window', 'fullscreen off' , 'move up']
     ctrl-alt-down =  ['move-node-to-workspace 1 --focus-follows-window', 'fullscreen off' , 'move down']
-    cmd-ctrl-alt-left = 'exec-and-forget $(brew --prefix)/bin/aerospace list-workspaces --monitor focused --empty no | grep -v "1" | cat - <(echo 1) | $(brew --prefix)/bin/aerospace workspace --wrap-around --stdin prev'
-    cmd-ctrl-alt-right = 'exec-and-forget $(brew --prefix)/bin/aerospace list-workspaces --monitor focused --empty no | grep -v "1" | cat - <(echo 1) | $(brew --prefix)/bin/aerospace workspace --wrap-around --stdin next'
+    cmd-ctrl-alt-left = 'exec-and-forget {{env_var 'HOMEBREW_PREFIX'}}/bin/aerospace list-workspaces --monitor focused --empty no | grep -v "1" | cat - <(echo 1) | {{env_var 'HOMEBREW_PREFIX'}}/bin/aerospace workspace --wrap-around --stdin prev'
+    cmd-ctrl-alt-right = 'exec-and-forget {{env_var 'HOMEBREW_PREFIX'}}/bin/aerospace list-workspaces --monitor focused --empty no | grep -v "1" | cat - <(echo 1) | {{env_var 'HOMEBREW_PREFIX'}}/bin/aerospace workspace --wrap-around --stdin next'
 
     # Fullscreen
-    ctrl-alt-enter = 'exec-and-forget ~/.dotfiles/shell/utilities/aerospace_toggle'
+    ctrl-alt-enter = 'exec-and-forget ~/.local/share/bin/aerospace_toggle'
 
     # See: https://nikitabobko.github.io/AeroSpace/commands#workspace-back-and-forth
     alt-tab = 'workspace-back-and-forth'
