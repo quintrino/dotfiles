@@ -23,6 +23,9 @@ matches:
     replace: "[Low Priority]"
   - trigger: ":dl"
     replace: "[Deadline: $|$]"
+#Messaging
+  - trigger: ":sgn"
+    replace: "sgnl://signal.me/#p/+614"
 #Blogging
   - trigger: ":template"
     replace: |
@@ -119,10 +122,14 @@ matches:
 #Emoji
   - trigger: ":)"
     replace: "🙂"
-  - trigger: ":p"
+  - trigger: ":smi"
+    replace: "🙂"
+  - trigger: ":ton"
     replace: "😛"
-  - trigger: ":P"
-    replace: "😛"
+  - trigger: ":p "
+    replace: "😛 "
+  - trigger: ":P "
+    replace: "😛 "
   - trigger: ";)"
     replace: "😉"
   - trigger: ":("
