@@ -109,6 +109,11 @@ on-window-detected = [
         if = 'test %{app-bundle-id} = app.zen-browser.zen',
         run = ['move-node-to-workspace B', 'layout tiling', 'fullscreen'],
     },
+    # Workspace Kn (Obsidian)
+    {
+        if = 'test %{app-bundle-id} = md.obsidian',
+        run = ['move-node-to-workspace Kn', 'layout tiling', 'fullscreen'],
+    },
     # Catch-all: anything not matched above goes to workspace 1
     {
         if = 'true',
