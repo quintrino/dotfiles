@@ -36,6 +36,15 @@ on-window-detected = [
         ''',
         run = ['move-node-to-workspace 1', 'layout floating'],
     },
+    # EmClient Command Palette
+    {
+        if = '''
+        test %{window-title} = "Command Palette" \
+            || test %{window-title} = "Archive conversation" \
+            && test %{app-bundle-id} = com.emclient.mail.client
+        ''',
+        run = ['layout floating'],
+    },
     # Workspace Vol (Brave Beta)
     {
         if = 'test %{app-bundle-id} = com.brave.Browser.beta',
