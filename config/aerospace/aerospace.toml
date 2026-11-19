@@ -45,6 +45,11 @@ on-window-detected = [
         ''',
         run = ['layout floating'],
     },
+     # Classycal Command Palette
+    {
+        if = 'test %{app-bundle-id} = com.eliasamari.classical',
+        run = ['layout floating'],
+    },
     # Workspace Vol (Brave Beta)
     {
         if = 'test %{app-bundle-id} = com.brave.Browser.beta',
