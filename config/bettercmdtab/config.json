@@ -31,17 +31,36 @@
   "fuzzySearchEnabled" : true,
   "gridSingleRow" : true,
   "hapticOnCommit" : false,
+  "homeRowLetterHints" : true,
   "instantSpaceSwitch" : true,
   "layoutMode" : "windowPreview",
   "letterChainTimeoutMs" : 1500,
+  "letterHintExcludedBundleIDs" : [
+    "com.emclient.mail.client",
+    "app.zen-browser.zen",
+    "org.alacritty",
+    "dev.zed.Zed",
+    "com.brave.Browser.beta",
+    "com.bitwarden.desktop",
+    "us.zoom.xos",
+    "com.tinyspeck.slackmacgap",
+    "org.whispersystems.signal-desktop-beta",
+    "md.obsidian",
+    "com.godspeedapp.Godspeed",
+    "dev.vimma.browser"
+  ],
   "letterHintsEnabled" : true,
   "listWidthPercent" : 50,
   "nextScopedShortcutID" : 1,
+  "oneHandLetterHints" : true,
   "panelAppearance" : "dark",
   "panelCornerRadius" : 40,
   "panelOpacity" : 100,
   "panelScalePercent" : 100,
   "pinnedBundleIDs" : [
+
+  ],
+  "quickJumpMappings" : [
 
   ],
   "revealDelayMs" : 100,
