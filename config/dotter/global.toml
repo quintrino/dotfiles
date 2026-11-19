@@ -34,7 +34,6 @@ depends = ["base"]
 
 "config/organize/config.yaml" = "$XDG_CONFIG_HOME/organize/config.yaml"
 "config/aerospace/aerospace.toml" = "$XDG_CONFIG_HOME/aerospace/aerospace.toml"
-"config/tmux/tmux.conf" = "$XDG_CONFIG_HOME/tmux/tmux.conf"
 "config/starship/starship" = "$XDG_CONFIG_HOME/starship.toml"
 "config/alacritty/alacritty.toml" = "$XDG_CONFIG_HOME/alacritty/alacritty.toml"
 "config/beeminder/bmndrrc" = "$XDG_CONFIG_HOME/.bmndrrc"
@@ -54,11 +53,9 @@ depends = ["base"]
 "language/ruby/gemrc" = "$XDG_CONFIG_HOME/ruby/gemrc"
 "language/ruby/railsrc" = "$XDG_CONFIG_HOME/rails/railsrc"
 "language/ruby/rspec" = "$XDG_CONFIG_HOME/rspec/options"
-"language/ruby/default-gems" = "$XDG_CONFIG_HOME/mise/ruby"
 
 [nodejs.files]
 "language/nodejs/npmrc" = "$XDG_CONFIG_HOME/npm/npmrc"
-"language/nodejs/default-packages" = "$XDG_CONFIG_HOME/mise/nodejs"
 
 [tasks.files]
 "shell/tasks/slumber.plist" = "$HOME/Library/LaunchAgents/com.user.alfred.slumber.plist"
