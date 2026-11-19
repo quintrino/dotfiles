@@ -70,9 +70,13 @@ foreground = "#000000"
 save_to_clipboard = true
 semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
 
+[env]
+# Load Zellij directly from homebrew
+PATH = "{{env_var 'HOMEBREW_PREFIX'}}/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+
 [terminal.shell]
-args = ["--command=zellij attach --create main options --default-layout main"]
-program = "{{env_var 'HOMEBREW_PREFIX'}}/bin/fish"
+args = ["attach", "--create", "main", "options", "--default-layout", "main"]
+program = "{{env_var 'HOMEBREW_PREFIX'}}/bin/zellij"
 
 [window]
 startup_mode = "Maximized"
