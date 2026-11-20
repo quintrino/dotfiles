@@ -632,7 +632,7 @@ def rules
           basic('Hyper+Cmd + F: Open Godspeed', from: cmd_hyper('f'), to: [open('Godspeed')]),
           basic('Hyper+Cmd + V: Open Video Player', from: cmd_hyper('v'), to: [open('IINA')]),
           basic('Hyper+Cmd + B: Open Beeper', from: cmd_hyper('b'), to: [open('Beeper Desktop')]),
-          basic('Hyper+Cmd + M: Open AI Chat', from: cmd_hyper('m'), to: [open('NaiveChat')]),
+          basic('Hyper+Cmd + M: Open AI Chat', from: cmd_hyper('m'), to: [to_shell('open alfred://runtrigger/com.alfredapp.vitor.brainoutsourcing/chat')]),
           basic('Hyper+Cmd + M: Open Nimble Commander', from: cmd_hyper('n'), to: [open('Nimble Commander')]),
           basic('Hyper+Cmd + R: Restart Karabiner Elements', from: cmd_hyper('r'), to: [to_notification('my_message', 'Resetting Karabiner Elements!'), to_shell('$HOME/.local/share/bin/karabiner_reset')]),
           basic('Hyper+Cmd + D: Open Discord', from: cmd_hyper('d'), to: [open('Discord')]),
