@@ -48,3 +48,7 @@ export OLLAMA_MODELS="$XDG_DATA_HOME/ollama/models"
 export OLLAMA_CONTEXT_LENGTH=64000
 export HOMEBREW_PREFIX="{{command_output "brew --prefix | tr -d '\n'"}}"
 export COLIMA_HOME="$XDG_CONFIG_HOME/colima"
+export ANDROID_USER_HOME="$XDG_DATA_HOME/android"
+export GRADLE_USER_HOME="$XDG_DATA_HOME/gradle"
+export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+export ANDROID_HOME="$HOMEBREW_PREFIX/share/android-commandlinetools"
