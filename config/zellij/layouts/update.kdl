@@ -82,7 +82,7 @@ layout {
                         name "Dotter Update"
                         command "zsh"
                         args "-c" "source $HOME/.config/zsh/.zshrc \\
-                            && dotter_update \\
+                            && dotter_update --verbose --verbose \\
                             ; exec zsh"
                         close_on_exit true
                     }
