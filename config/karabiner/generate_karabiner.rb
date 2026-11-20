@@ -665,7 +665,8 @@ def rules
           basic('Hyper + I move down conversation (Option+Down)', from: hyper('i'), to: [to_key('down_arrow', modifiers: ['right_option'])]),
           basic('Cmd + E archives current chat and moves to next', from: from_key('e', mandatory: ['left_command']), to: [to_key('a', modifiers: ['right_command', 'right_shift']), to_key('3', modifiers: ['right_command'])]),
           basic('Cmd + K starts new chat (Cmd+N)', from: from_key('k', mandatory: ['left_command']), to: [to_key('n', modifiers: ['right_command'])]),
-          basic('Cmd + Shift + Enter select chat', from: from_key('return_or_enter', mandatory: ['left_command', 'left_shift']), to: [*to_tab_then_wait(3), *to_key_then_wait('return_or_enter'), to_key('return_or_enter')]),
+          basic('Cmd + Shift + Enter select contact chat', from: from_key('return_or_enter', mandatory: ['left_command', 'left_shift']), to: [*to_tab_then_wait(3), *to_key_then_wait('return_or_enter'), to_key('return_or_enter')]),
+          basic('Cmd + Shift + Enter select direct chat', from: from_key('return_or_enter', mandatory: ['left_option', 'left_shift']), to: [*to_tab_then_wait(2), *to_key_then_wait('return_or_enter'), to_key('return_or_enter')]),
           basic('Cmd + Shift + = react to last message', from: from_key('equal_sign', mandatory: ['left_command', 'left_shift']), to: [*to_tab_then_wait(3, modifiers: ['right_shift']), to_key('e', modifiers: ['right_shift', 'right_command'])]),
           basic('Cmd + Shift + r replies to last message', from: from_key('r', mandatory: ['left_command', 'left_shift']), to: [*to_tab_then_wait(4, modifiers: ['right_shift']), to_key('r', modifiers: ['right_shift', 'right_command'])]),
           basic('Command + O opens link', from: from_key('o', mandatory: ['left_command']), to: [*to_tab_then_wait(6, modifiers: ['left_shift']), to_key('return_or_enter')])
