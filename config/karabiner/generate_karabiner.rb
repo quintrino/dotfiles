@@ -673,7 +673,8 @@ def rules
         ]),
     app_specific_rule('App-Specific: Godspeed', 'com.godspeedapp.Godspeed', [
           basic('Hyper + U move up (Option+P)', from: hyper('u'), to: [to_key('p', modifiers: ['right_option'])]),
-          basic('Hyper + I move down (Option+N)', from: hyper('i'), to: [to_key('n', modifiers: ['right_option'])])
+          basic('Hyper + I move down (Option+N)', from: hyper('i'), to: [to_key('n', modifiers: ['right_option'])]),
+          basic('Command + q hides application', from: from_key('q', mandatory: ['command']), to: to_key('h', modifiers: ['command'])),
         ]),
     app_specific_rule('App-Specific: VLC Media Player', 'org.videolan.vlc', [
           basic('Z skips backward (Left arrow)', from: from_key('z'), to: [to_key('left_arrow')]),
