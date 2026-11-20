@@ -28,14 +28,10 @@ case "$app_id" in
   "dev.zed.Zed")                             target_ws="Ed"  ;;
   "com.zoom.xos")                            target_ws="Zm"  ;;
   "app.zen-browser.zen")                     target_ws="B"   ;;
+  "md.obsidian")                             target_ws="Kn"  ;;
   "com.jins.naivechat")                      target_ws="AI"  ;;
   *)                                          target_ws=""   ;;
 esac
-
-echo $is_fullscreen
-echo $target_ws
-echo $target
-echo $id
 
 if [ "$is_fullscreen" = "true" ]; then
   "$aerospace" move-node-to-workspace --focus-follows-window "$default"
@@ -45,8 +41,7 @@ else
   else
     target="$("$aerospace" list-workspaces --monitor focused --empty | head -n1)"
   fi
-  "$aerospace" move-node-to-workspace --window-id "$id" "$target_ws"
-  # echo $target | $aerospace move-node-to-workspace next --stdin --wrap-around
+  "$aerospace" move-node-to-workspace --window-id "$id" "$target"
 fi
 
 "$aerospace" focus --window-id "$id"
