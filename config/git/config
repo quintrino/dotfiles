@@ -107,4 +107,6 @@
   showStash = true
 
 [url "git@github.com:"]
-  insteadOf = https://github.com/
+  pushInsteadOf = https://github.com/
+[credential "https://git.heroku.com"]
+	helper = !heroku git:credentials
