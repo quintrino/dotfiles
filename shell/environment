@@ -47,3 +47,4 @@ export ZELLIJ_CONFIG_DIR="$XDG_CONFIG_HOME/zellij"
 export OLLAMA_MODELS="$XDG_DATA_HOME/ollama/models"
 export OLLAMA_CONTEXT_LENGTH=64000
 export HOMEBREW_PREFIX="{{command_output "brew --prefix | tr -d '\n'"}}"
+export COLIMA_HOME="$XDG_CONFIG_HOME/colima"
