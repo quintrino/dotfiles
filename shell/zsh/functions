@@ -21,10 +21,10 @@ alert() {
 
 stop() {
   if [[ $# -gt 0 ]]; then
-    kill -9 "$(lsof -i tcp:"$*" -t)"
+    kill -9 $(lsof -i tcp:"$1" -t)
   else
     echo "No port provided, killing port 3000 "
-    kill -9 "$(lsof -i tcp:3000 -t)"
+    kill -9 $(lsof -i tcp:3000 -t)
   fi
 }
 
@@ -36,71 +36,12 @@ arv() {
   ASDF_RUBY_VERSION=$1 "${@:2}"
 }
 
-tmux_title() {
-  clear
-  tmux set-option -g pane-border-style "bg=red,fg=white"
-  printf "\033]2;%s\033\\" "$@"
-}
-
 # `glf [<remote>] [<branch>]` git pull force
 # force pull <branch> or the current branch from <remote> or origin
 glf() {
   local remote=${1:-origin}
   local branch=${2:-$(git_current_branch)}
   git fetch "$remote" "$branch" && git reset --hard "$remote"/"$branch"
-}
-
-vsplit_tab() {
-  local command="cd \\\"$PWD\\\"; clear"
-  (( $# > 0 )) && command="${command}; $*"
-
-  the_app=$(_omz_osx_get_frontmost_app)
-
-  if [[ "$the_app" == 'iTerm' ]]; then
-    osascript <<EOF
-      -- tell application "iTerm" to activate
-
-      tell application "System Events"
-        tell process "iTerm"
-          tell menu item "Split Vertically With Current Profile" of menu "Shell" of menu bar item "Shell" of menu bar 1
-            click
-          end tell
-        end tell
-        keystroke "${command} \n"
-      end tell
-EOF
-
-  elif [[ "$the_app" == 'iTerm2' ]]; then
-      osascript <<EOF
-        tell application "iTerm2"
-          tell current session of first window
-            set newSession to (split vertically with same profile)
-            tell newSession
-              write text "${command}"
-              select
-            end tell
-          end tell
-        end tell
-EOF
-
-  else
-    echo "$0: unsupported terminal app: $the_app" >&2
-    false
-
-  fi
-  unset the_app
-}
-
-_omz_osx_get_frontmost_app() {
-  the_app=$(
-    osascript 2>/dev/null <<EOF
-      tell application "System Events"
-        name of first item of (every process whose frontmost is true)
-      end tell
-EOF
-  )
-  echo "$the_app"
-  unset the_app
 }
 
 gj () { git branch "$1" && git switch "$1"; }
@@ -266,13 +207,10 @@ path() {
 
 singled_threaded_update() {
   starting_directory=$(pwd)
-  fresh_update
-  asdf_update
   zinit_update
   ruby_update
   brew_update
   mac_software_update
-  vscode_update
   printf "\033[1;31mBrew Doctor issues \033[0m\n"
   brew doctor
   cd "$starting_directory" && unset starting_directory
@@ -282,23 +220,6 @@ singled_threaded_update() {
 doctor_update() {
   printf "\033[1;31mBrew Doctor issues \033[0m\n"
   brew doctor
-}
-
-fresh_update() {
-  printf "\033[1;31mUpdating Fresh \033[0m\n"
-  fresh up | rg -v "Current branch master is up to date."
-}
-
-asdf_update() {
-  asdf plugin-update --all
-  printf "\033[1;31mUpdating asdf plugins \033[0m\n"
-  while read -r lang; do
-    asdf plugin-add $lang
-    latest="$(asdf latest $lang)"
-    asdf install $lang $latest
-    asdf global $lang $latest
-    asdf reshim $lang
-  done <"$HOME/.dotfiles/config/asdf/static"
 }
 
 function mise_update() {
@@ -370,21 +291,6 @@ mac_software_update() {
     xcode-select --install
   fi
   softwareupdate -ia
-}
-
-vscode_update() {
-  printf "\033[1;31mUpdating VS Code Extensions \033[0m\n"
-  if [ "$(cat ~/.dotfiles/apps/vs-code/extensions)" = "$(code --list-extensions)" ]; then
-    echo 'All extensions installed'
-    return 0
-  fi
-  while read -r line; do
-    code --install-extension "$line"
-  done <~/.dotfiles/apps/vs-code/extensions
-  rm ~/.dotfiles/apps/vs-code/extensions
-  code --list-extensions | while read -r line; do
-    echo "$line" >> ~/.dotfiles/apps/vs-code/extensions
-  done
 }
 
 grb() {
@@ -494,10 +400,6 @@ dismiss_safari_invite() {
 
 lc() {
   ls -A | wc -l
-}
-
-install_pg() {
-  gem install pg -- --with-pg-config="$(ASDF_POSTGRES_VERSION=$(asdf latest postgres) asdf where postgres)/bin/pg_config"
 }
 
 smart_cd() {
