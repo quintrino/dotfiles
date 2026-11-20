@@ -46,9 +46,8 @@ glf() {
 
 gj () { git branch "$1" && git switch "$1"; }
 
-mcd () {
-    mkdir -p "$1"
-    cd "$1" || exit
+mcd() {
+  mkdir -p "$@" && cd "$@"
 }
 
 g() {
@@ -73,9 +72,9 @@ ef() {
 
 e() {
   if [[ $# -gt 0 ]]; then
-    $EDITOR -a --goto "$@"
+    $EDITOR "$@"
   else
-    $EDITOR -a .
+    $EDITOR .
   fi
 }
 
@@ -164,7 +163,7 @@ bead() {
 }
 
 git_untrack_new_blank() {
-  git diff --name-only --no-renames --diff-filter=A | xargs git reset --quiet --
+  git diff -z --name-only --no-renames --diff-filter=A | xargs -0 git reset --quiet --
 }
 
 gfh() {
@@ -280,7 +279,7 @@ dotter_update() {
     --cache-file $XDG_CACHE_HOME/dotter.toml \
     --cache-directory $XDG_CACHE_HOME/dotter/ \
     --post-deploy $HOME/.dotfiles/config/dotter/post_deploy.sh \
-    --verbose --verbose
+    "$@"
 }
 
 mac_software_update() {
