@@ -1,7 +1,8 @@
 #!/bin/sh
 ct() {
-  for code in $(seq 000 255); do
-    print -P -- "$code: %F{$code} $1 %f"
+  local text=${1:-Speak of the Wolf and he is at your door.}
+  for code in {0..255}; do
+    print -P -- "$code: %F{$code} $text %f"
   done
 }
 
