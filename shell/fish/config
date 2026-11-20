@@ -5,24 +5,6 @@ fish_add_path {{env_var 'HOMEBREW_PREFIX'}}/bin
 
 set fish_greeting
 
-function __fish_preexec_history --on-event fish_preexec
-    if not test -d $XDG_DATA_HOME/fish/history
-        mkdir -p $XDG_DATA_HOME/fish/history
-    end
-    echo "["(date)"]" $fish_pid $USER $PWD";" $argv >>"$XDG_DATA_HOME/fish/history/history-"(date +%Y%m%d)
-end
-
-function zellij_tab_name_update --on-event fish_postexec
-    if set -q ZELLIJ
-        set title (string replace -r "^$HOME" "~" $PWD)
-        command nohup zellij action rename-tab "$title" >/dev/null 2>&1
-    end
-end
-
-function fish_title
-    echo (pwd | awk '{ sub("/Users/nick.wolf", "~"); print $0 }')
-end
-
 for file in $XDG_DATA_HOME/environment/*
     source $file
 end
@@ -31,48 +13,94 @@ for file in $XDG_DATA_HOME/fish/environment/*
     source $file
 end
 
-if test -s $XDG_DATA_HOME/godspeed-cli/cache
-    echo "WARNING: Godspeed-cli has unsynchronized changes"
+if not test -f {{env_var 'HOMEBREW_PREFIX'}}/share/fish/vendor_conf.d/mise-activate.fish
+    mise activate fish | source
 end
 
-function git_check
-    git -C $argv[1] rev-parse 2>/dev/null
-    if test $status -eq 128
-        echo "$argv[1] does not exist or is not a git repository"
-        return 128
+# Prompt
+if status is-interactive
+    function __fish_preexec_history --on-event fish_preexec
+        # One date call: the first field is plain `date`'s default format, the second the filename suffix
+        set -l now (string split '|' (date '+%a %b %e %T %Z %Y|%Y%m%d'))
+        echo "["$now[1]"]" $fish_pid $USER $PWD";" $argv >>$XDG_DATA_HOME/fish/history/history-$now[2]
     end
-    set starting_directory (pwd)
-    cd $argv[1]
-    git fetch --quiet >/dev/null 2>&1 & disown
-    git diff --quiet --ignore-submodules HEAD
-    if test $status -eq 1
-        echo "WARNING: $argv[2] has unsynchronized changes"
 
-        # Check if auto-commit is enabled (3rd argument passed)
-        if test -n "$argv[3]"
-            # Get the timestamp of the last commit
-            set last_commit_time (git log -1 --format=%ct)
-            set current_time (date +%s)
-            set time_diff (math $current_time - $last_commit_time)
-            set hours_diff (math $time_diff / 3600)
+    function zellij_tab_name_update --on-variable PWD
+        set -q ZELLIJ; or return
+        command zellij_tab_rename $PWD >/dev/null 2>&1 &
+        disown
+    end
 
-            if test $hours_diff -gt 24
-                echo "Last commit was $hours_diff hours ago. Auto-committing changes..."
-                git add -A
-                git commit -m "Auto-commit: unsynchronized changes from $(date '+%Y-%m-%d %H:%M:%S')"
-                echo "Changes committed successfully"
+    zellij_tab_name_update
+
+    function fish_title
+        string replace -r "^$HOME" "~" $PWD
+    end
+
+    if test -s $XDG_DATA_HOME/godspeed-cli/cache
+        echo "WARNING: Godspeed-cli has unsynchronized changes"
+    end
+
+    function git_check
+        git -C $argv[1] rev-parse 2>/dev/null
+        if test $status -eq 128
+            echo "$argv[1] does not exist or is not a git repository"
+            return 128
+        end
+        set starting_directory (pwd)
+        cd $argv[1]
+        git fetch --quiet >/dev/null 2>&1 & disown
+        git diff --quiet --ignore-submodules HEAD
+        if test $status -eq 1
+            echo "WARNING: $argv[2] has unsynchronized changes"
+
+            if test -n "$argv[3]"
+                set last_commit_time (git log -1 --format=%ct)
+                set current_time (date +%s)
+                set time_diff (math $current_time - $last_commit_time)
+                set hours_diff (math $time_diff / 3600)
+
+                if test $hours_diff -gt 24
+                    echo "Last commit was $hours_diff hours ago. Auto-committing changes..."
+                    git add -A
+                    git commit -m "Auto-commit: unsynchronized changes from $(date '+%Y-%m-%d %H:%M:%S')"
+                    echo "Changes committed successfully"
+                end
             end
         end
+        cd $starting_directory
+        set -e starting_directory
     end
-    cd $starting_directory
-    set -e starting_directory
+
+    set -g __git_check_out (mktemp)
+
+    set -l script (begin
+        functions git_check
+        echo "git_check $HOME/.dotfiles Dotfiles"
+        echo "git_check $HOME/Documents/obsidian Obsidian auto"
+        echo "git_check $HOME/.config/alfred/Alfred.alfredpreferences Alfred"
+    end | string collect)
+    command fish --no-config -c $script >$__git_check_out 2>&1 &
+    set -g __git_check_pid $last_pid
+
+    function __git_check_report --on-process-exit $__git_check_pid
+        if test -s $__git_check_out
+            set -l height (count (fish_prompt))
+            test $height -gt 1; and printf '\e[%dA' (math $height - 1)
+            printf '\r\e[J'
+            cat $__git_check_out
+            test $height -gt 1; and printf '\n%.0s' (seq (math $height - 1))
+            commandline -f repaint
+        end
+        rm -f $__git_check_out
+        set -e __git_check_out __git_check_pid
+        functions -e __git_check_report
+    end
+
+    function __git_check_cleanup --on-event fish_exit
+        rm -f $__git_check_out
+    end
+
+    starship init fish | source
+    zoxide init fish --cmd f | source
 end
-
-git_check $HOME/.dotfiles Dotfiles
-git_check $HOME/Documents/obsidian Obsidian auto
-git_check $HOME/.config/alfred/Alfred.alfredpreferences Alfred
-
-mise activate fish | source
-
-starship init fish | source
-zoxide init fish --cmd f | source
