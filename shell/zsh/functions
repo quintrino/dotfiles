@@ -242,19 +242,31 @@ fisher_update() {
 }
 
 ruby_update() {
+  local wait_duration=0
+  while pgrep -f 'mise (install|upgrade)|ruby-build' >/dev/null; do
+    [[ $wait_duration -eq 0 ]] && printf "\033[1;33mMise is installing, waiting for it to finish...\033[0m\n"
+    sleep 1
+    wait_duration=$((wait_duration + 1))
+    if [[ $wait_duration -ge 1800 ]]; then
+      echo "ruby_update: gave up waiting for mise after 30 minutes" >&2
+      return 1
+    fi
+  done
+
+  local latest installed
+  latest=$(mise latest ruby 2>/dev/null)
+  installed=$(mise latest --installed ruby 2>/dev/null)
+  if [[ -n "$latest" && "$latest" != "$installed" ]]; then
+    printf "\033[1;33mRuby %s is available but not installed (latest installed: %s). Run mise_update.\033[0m\n" "$latest" "$installed"
+  fi
+
+  cd $HOME/.dotfiles/language/ruby
   printf "\033[1;31mUpdating Ruby Gems \033[0m\n"
-  cd $XDG_CONFIG_HOME/ruby && gem update --system
-  printf "\033[1;31mGenerating Gemfile \033[0m\n"
-  cd $XDG_CONFIG_HOME/ruby && rm Gemfile
-  cd $XDG_CONFIG_HOME/ruby &&
-  echo "# frozen_string_literal: true\n" >> Gemfile &&
-  echo "source 'https://rubygems.org'\n" >> Gemfile &&
-  sed "s/^/gem '/" ~/.dotfiles/language/ruby/default-gems |
-  sed "s/$/'/" >> Gemfile
+  gem update --system
   printf "\033[1;31mUpdating Bundler \033[0m\n"
-  cd $XDG_CONFIG_HOME/ruby && gem install bundler
+  gem install bundler
   printf "\033[1;31mUpdating Gems \033[0m\n"
-  cd $XDG_CONFIG_HOME/ruby && bundle update --all
+  BUNDLE_GEMFILE=$HOME/.dotfiles/language/ruby/Gemfile bundle update --all
 }
 
 brew_update() {

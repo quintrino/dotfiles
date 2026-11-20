@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+# Gems installed globally for every Ruby version. `ruby_update` runs `bundle update --all`
+# against this file, and the pry loader in pryrc finds the plugins in the global gem directory.
+source 'https://rubygems.org'
+
+gem 'amazing_print'
+gem 'bundler'
+gem 'byebug'
+gem 'foreman'
+gem 'lolcommits'
+gem 'pry'
+gem 'pry-byebug'
+gem 'pry-reload'
+gem 'pry-rescue'
+gem 'pry-stack_explorer'
+gem 'rb-readline'
+gem 'rspec'
+gem 'rubocop'
+gem 'rubocop-rspec'
+
+# Dependencies of pry-stack_explorer, listed so they are installed with it
+gem 'binding_of_caller'
+gem 'debug_inspector'
