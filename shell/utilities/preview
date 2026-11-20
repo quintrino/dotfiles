@@ -1,4 +1,4 @@
- #!/usr/local/bin/zsh
+#!/usr/bin/env zsh
 if [[ -f $1 ]]; then
     bat --style numbers,changes --color=always "$1"
 elif [[ -d $1 ]]; then
