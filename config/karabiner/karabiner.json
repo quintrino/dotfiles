@@ -12,38 +12,6 @@
         },
         "rules": [
           {
-            "description": "App-Specific: NaiveChat",
-            "manipulators": [
-              {
-                "description": "NaiveChat: Escape returns to previous app",
-                "from": {
-                  "key_code": "caps_lock"
-                },
-                "to": [
-                  {
-                    "key_code": "escape"
-                  },
-                  {
-                    "key_code": "vk_none",
-                    "hold_down_milliseconds": 50
-                  },
-                  {
-                    "shell_command": "/usr/local/bin/aerospace workspace-back-and-forth"
-                  }
-                ],
-                "type": "basic",
-                "conditions": [
-                  {
-                    "bundle_identifiers": [
-                      "com.jins.naivechat"
-                    ],
-                    "type": "frontmost_application_if"
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "description": "System Modifications - Caps Lock to Hyper Key with Escape on tap",
             "manipulators": [
               {
@@ -92,6 +60,28 @@
                   }
                 ],
                 "type": "basic"
+              },
+              {
+                "description": "Left Shift to backspace on tap",
+                "from": {
+                  "key_code": "right_shift",
+                  "modifiers": {
+                    "mandatory": [
+                      "left_shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "delete_or_backspace"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:left_shift+right_shift\",\"type\":\"key\",\"apps\":[],\"mods\":[\"left_shift\"],\"key\":\"right_shift\",\"optional_any\":false,\"desc\":\"Left Shift to backspace on tap\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic"
               }
             ]
           },
@@ -118,7 +108,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + 3 activates Bose 35 Headphones' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+3\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"3\",\"optional_any\":false,\"desc\":\"Hyper + 3 activates Bose 35 Headphones\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -143,7 +133,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + 4 activates Bose 45 Headphones' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+4\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"4\",\"optional_any\":false,\"desc\":\"Hyper + 4 activates Bose 45 Headphones\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -242,6 +232,9 @@
                       "right_control",
                       "right_command",
                       "right_option"
+                    ],
+                    "optional": [
+                      "any"
                     ]
                   }
                 },
@@ -252,7 +245,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + H: Left arrow' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+h\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"h\",\"optional_any\":true,\"desc\":\"Hyper + H: Left arrow\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -267,6 +260,9 @@
                       "right_control",
                       "right_command",
                       "right_option"
+                    ],
+                    "optional": [
+                      "any"
                     ]
                   }
                 },
@@ -277,7 +273,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + J: Down arrow' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+j\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"j\",\"optional_any\":true,\"desc\":\"Hyper + J: Down arrow\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -292,6 +288,9 @@
                       "right_control",
                       "right_command",
                       "right_option"
+                    ],
+                    "optional": [
+                      "any"
                     ]
                   }
                 },
@@ -302,7 +301,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + K: Up arrow' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+k\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"k\",\"optional_any\":true,\"desc\":\"Hyper + K: Up arrow\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -317,6 +316,9 @@
                       "right_control",
                       "right_command",
                       "right_option"
+                    ],
+                    "optional": [
+                      "any"
                     ]
                   }
                 },
@@ -327,65 +329,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + L: Right arrow' >> $HOME/.local/share/karabiner/history"
-                  }
-                ],
-                "type": "basic"
-              },
-              {
-                "description": "Hyper+Cmd + L: End of Line",
-                "from": {
-                  "key_code": "l",
-                  "modifiers": {
-                    "mandatory": [
-                      "right_shift",
-                      "right_control",
-                      "right_command",
-                      "right_option",
-                      "left_command"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "key_code": "right_arrow",
-                    "modifiers": [
-                      "left_command"
-                    ]
-                  }
-                ],
-                "to_after_key_up": [
-                  {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + L: End of Line' >> $HOME/.local/share/karabiner/history"
-                  }
-                ],
-                "type": "basic"
-              },
-              {
-                "description": "Hyper+Cmd + J: End of File",
-                "from": {
-                  "key_code": "j",
-                  "modifiers": {
-                    "mandatory": [
-                      "right_shift",
-                      "right_control",
-                      "right_command",
-                      "right_option",
-                      "left_command"
-                    ]
-                  }
-                },
-                "to": [
-                  {
-                    "key_code": "end",
-                    "modifiers": [
-                      "left_command"
-                    ]
-                  }
-                ],
-                "to_after_key_up": [
-                  {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + J: End of File' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+l\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"l\",\"optional_any\":true,\"desc\":\"Hyper + L: Right arrow\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -415,7 +359,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + N: Move to space left' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+n\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"n\",\"optional_any\":false,\"desc\":\"Hyper + N: Move to space left\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -445,7 +389,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + M: Move to space right' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+m\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"m\",\"optional_any\":false,\"desc\":\"Hyper + M: Move to space right\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -474,7 +418,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + Y: Toggle fullscreen' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+y\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"y\",\"optional_any\":false,\"desc\":\"Hyper + Y: Toggle fullscreen\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -502,7 +446,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + A: Toggle VoiceOver' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+a\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"a\",\"optional_any\":false,\"desc\":\"Hyper + A: Toggle VoiceOver\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -531,7 +475,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + R: Toggle menubar' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+r\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"r\",\"optional_any\":false,\"desc\":\"Hyper + R: Toggle menubar\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -559,7 +503,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + F: Open default application launcher' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+f\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"f\",\"optional_any\":false,\"desc\":\"Hyper + F: Open default application launcher\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -588,7 +532,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + ': Espanso search' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+quote\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"quote\",\"optional_any\":false,\"desc\":\"Hyper + '\\'': Espanso search\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -639,7 +583,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + 8: Spell correct via popclip' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+8\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"8\",\"optional_any\":false,\"desc\":\"Hyper + 8: Spell correct via popclip\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -650,7 +594,7 @@
             "description": "Hyper Key - Default Application Launchers",
             "manipulators": [
               {
-                "description": "Hyper + W: Open default browser (Zen)",
+                "description": "Hyper + W: Open default browser (Vimma)",
                 "from": {
                   "key_code": "w",
                   "modifiers": {
@@ -666,14 +610,14 @@
                   {
                     "software_function": {
                       "open_application": {
-                        "file_path": "/Applications/Zen.app"
+                        "file_path": "/Applications/Vimma.app"
                       }
                     }
                   }
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + W: Open default browser (Zen)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+w\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"w\",\"optional_any\":false,\"desc\":\"Hyper + W: Open default browser (Vimma)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -702,7 +646,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + E: Open email client (eM Client)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+e\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"e\",\"optional_any\":false,\"desc\":\"Hyper + E: Open email client (eM Client)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -731,7 +675,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + T: Open default terminal (Alacritty)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+t\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"t\",\"optional_any\":false,\"desc\":\"Hyper + T: Open default terminal (Alacritty)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -760,7 +704,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + O: Open Note Taker (Obsidian)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+o\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"o\",\"optional_any\":false,\"desc\":\"Hyper + O: Open Note Taker (Obsidian)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -789,7 +733,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + S: Open Work Messages (Slack)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+s\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"s\",\"optional_any\":false,\"desc\":\"Hyper + S: Open Work Messages (Slack)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -818,7 +762,36 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + P: Open Password Manager (Bitwarden)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+p\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"p\",\"optional_any\":false,\"desc\":\"Hyper + P: Open Password Manager (Bitwarden)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic"
+              },
+              {
+                "description": "Hyper + B: Open Zen",
+                "from": {
+                  "key_code": "b",
+                  "modifiers": {
+                    "mandatory": [
+                      "right_shift",
+                      "right_control",
+                      "right_command",
+                      "right_option"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "software_function": {
+                      "open_application": {
+                        "file_path": "/Applications/Zen.app"
+                      }
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+b\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"b\",\"optional_any\":false,\"desc\":\"Hyper + B: Open Zen\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -853,7 +826,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + H: Open Homerow' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+h\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"h\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + H: Open Homerow\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -883,7 +856,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + O: Open Orion' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+o\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"o\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + O: Open Orion\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -913,7 +886,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + W: Open Obsidian' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+w\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"w\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + W: Open Obsidian\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -943,7 +916,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + S: Open Signal' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+s\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"s\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + S: Open Signal\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -973,7 +946,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + G: Open Gather' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+g\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"g\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + G: Open Gather\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1003,7 +976,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + F: Open Godspeed' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+f\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"f\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + F: Open Godspeed\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1033,7 +1006,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + V: Open Video Player' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+v\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"v\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + V: Open Video Player\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1063,7 +1036,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + B: Open Beeper' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+b\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"b\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + B: Open Beeper\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1084,16 +1057,12 @@
                 },
                 "to": [
                   {
-                    "software_function": {
-                      "open_application": {
-                        "file_path": "/Applications/NaiveChat.app"
-                      }
-                    }
+                    "shell_command": "open alfred://runtrigger/com.alfredapp.vitor.brainoutsourcing/chat"
                   }
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + M: Open AI Chat' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+m\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"m\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + M: Open AI Chat\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1123,7 +1092,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + M: Open Nimble Commander' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+n\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"n\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + M: Open Nimble Commander\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1156,7 +1125,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + R: Restart Karabiner Elements' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+r\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"r\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + R: Restart Karabiner Elements\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1186,7 +1155,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + D: Open Discord' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+d\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"d\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + D: Open Discord\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1216,7 +1185,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + Z: Open Zoom' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+z\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"z\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + Z: Open Zoom\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1246,7 +1215,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + E: Open Zed' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+e\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"e\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + E: Open Zed\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1272,7 +1241,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + C: Open Calendar' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+c\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"c\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + C: Open Calendar\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1302,7 +1271,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper+Cmd + P: Open Brave Browser' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+p\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"p\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + P: Open Brave Browser\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -1335,14 +1304,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Alacritty: Hyper + D sends EOF (Ctrl+D)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"alacritty:hyper+d\",\"type\":\"key\",\"apps\":[\"alacritty\"],\"mods\":[\"hyper\"],\"key\":\"d\",\"optional_any\":false,\"desc\":\"Hyper + D sends EOF (Ctrl+D)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.alacritty$"
+                      "org.alacritty"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1371,14 +1340,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Alacritty: Hyper + U previous tab (Option+U)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"alacritty:hyper+u\",\"type\":\"key\",\"apps\":[\"alacritty\"],\"mods\":[\"hyper\"],\"key\":\"u\",\"optional_any\":false,\"desc\":\"Hyper + U previous tab (Option+U)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.alacritty$"
+                      "org.alacritty"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1407,14 +1376,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Alacritty: Hyper + I next tab (Option+I)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"alacritty:hyper+i\",\"type\":\"key\",\"apps\":[\"alacritty\"],\"mods\":[\"hyper\"],\"key\":\"i\",\"optional_any\":false,\"desc\":\"Hyper + I next tab (Option+I)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.alacritty$"
+                      "org.alacritty"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1443,14 +1412,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Alacritty: Hyper + [ previous pane (Ctrl+[)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"alacritty:hyper+open_bracket\",\"type\":\"key\",\"apps\":[\"alacritty\"],\"mods\":[\"hyper\"],\"key\":\"open_bracket\",\"optional_any\":false,\"desc\":\"Hyper + [ previous pane (Ctrl+[)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.alacritty$"
+                      "org.alacritty"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1479,14 +1448,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Alacritty: Hyper + ] next pane (Ctrl+])' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"alacritty:hyper+close_bracket\",\"type\":\"key\",\"apps\":[\"alacritty\"],\"mods\":[\"hyper\"],\"key\":\"close_bracket\",\"optional_any\":false,\"desc\":\"Hyper + ] next pane (Ctrl+])\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.alacritty$"
+                      "org.alacritty"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1498,7 +1467,7 @@
             "description": "App-Specific: Obsidian and Zen Browser",
             "manipulators": [
               {
-                "description": "Hyper + u in Obsidian/Zen move one tab left",
+                "description": "Obsidian: Hyper + u move one tab left",
                 "from": {
                   "key_code": "u",
                   "modifiers": {
@@ -1521,22 +1490,21 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + u in Obsidian/Zen move one tab left' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"obsidian:hyper+u\",\"type\":\"key\",\"apps\":[\"obsidian\"],\"mods\":[\"hyper\"],\"key\":\"u\",\"optional_any\":false,\"desc\":\"Hyper + u move one tab left\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^md\\.obsidian",
-                      "^app\\.zen-browser\\.zen"
+                      "md.obsidian"
                     ],
                     "type": "frontmost_application_if"
                   }
                 ]
               },
               {
-                "description": "Hyper + i in Obsidian/Zen move one tab right",
+                "description": "Obsidian: Hyper + i move one tab right",
                 "from": {
                   "key_code": "i",
                   "modifiers": {
@@ -1559,15 +1527,162 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + i in Obsidian/Zen move one tab right' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"obsidian:hyper+i\",\"type\":\"key\",\"apps\":[\"obsidian\"],\"mods\":[\"hyper\"],\"key\":\"i\",\"optional_any\":false,\"desc\":\"Hyper + i move one tab right\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^md\\.obsidian",
-                      "^app\\.zen-browser\\.zen"
+                      "md.obsidian"
+                    ],
+                    "type": "frontmost_application_if"
+                  }
+                ]
+              },
+              {
+                "description": "Obsidian: Hyper+Cmd + J: End of File",
+                "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "mandatory": [
+                      "right_shift",
+                      "right_control",
+                      "right_command",
+                      "right_option",
+                      "left_command"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "end",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"obsidian:hyper+left_command+j\",\"type\":\"key\",\"apps\":[\"obsidian\"],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"j\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + J: End of File\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "md.obsidian"
+                    ],
+                    "type": "frontmost_application_if"
+                  }
+                ]
+              },
+              {
+                "description": "Zen: Hyper + u move one tab left",
+                "from": {
+                  "key_code": "u",
+                  "modifiers": {
+                    "mandatory": [
+                      "right_shift",
+                      "right_control",
+                      "right_command",
+                      "right_option"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "open_bracket",
+                    "modifiers": [
+                      "right_shift",
+                      "right_command"
+                    ]
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"zen:hyper+u\",\"type\":\"key\",\"apps\":[\"zen\"],\"mods\":[\"hyper\"],\"key\":\"u\",\"optional_any\":false,\"desc\":\"Hyper + u move one tab left\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "app.zen-browser.zen"
+                    ],
+                    "type": "frontmost_application_if"
+                  }
+                ]
+              },
+              {
+                "description": "Zen: Hyper + i move one tab right",
+                "from": {
+                  "key_code": "i",
+                  "modifiers": {
+                    "mandatory": [
+                      "right_shift",
+                      "right_control",
+                      "right_command",
+                      "right_option"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "close_bracket",
+                    "modifiers": [
+                      "right_shift",
+                      "right_command"
+                    ]
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"zen:hyper+i\",\"type\":\"key\",\"apps\":[\"zen\"],\"mods\":[\"hyper\"],\"key\":\"i\",\"optional_any\":false,\"desc\":\"Hyper + i move one tab right\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "app.zen-browser.zen"
+                    ],
+                    "type": "frontmost_application_if"
+                  }
+                ]
+              },
+              {
+                "description": "Zen: Hyper+Cmd + J: End of File",
+                "from": {
+                  "key_code": "j",
+                  "modifiers": {
+                    "mandatory": [
+                      "right_shift",
+                      "right_control",
+                      "right_command",
+                      "right_option",
+                      "left_command"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "end",
+                    "modifiers": [
+                      "left_command"
+                    ]
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"zen:hyper+left_command+j\",\"type\":\"key\",\"apps\":[\"zen\"],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"j\",\"optional_any\":false,\"desc\":\"Hyper+Cmd + J: End of File\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "app.zen-browser.zen"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1579,7 +1694,7 @@
             "description": "App-Specific: Zen Browser",
             "manipulators": [
               {
-                "description": "Cmd + Shift + P in Zen select and paste top Proton Pass result",
+                "description": "Zen: Cmd + Shift + P select and paste top Proton Pass result",
                 "from": {
                   "key_code": "p",
                   "modifiers": {
@@ -1697,14 +1812,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Cmd + Shift + P in Zen select and paste top Proton Pass result' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"zen:left_command+left_shift+p\",\"type\":\"key\",\"apps\":[\"zen\"],\"mods\":[\"left_command\",\"left_shift\"],\"key\":\"p\",\"optional_any\":false,\"desc\":\"Cmd + Shift + P select and paste top Proton Pass result\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^app\\.zen-browser\\.zen"
+                      "app.zen-browser.zen"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1739,14 +1854,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Beeper: Hyper + U move up conversation (Cmd+Option+Up)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"beeper:hyper+u\",\"type\":\"key\",\"apps\":[\"beeper\"],\"mods\":[\"hyper\"],\"key\":\"u\",\"optional_any\":false,\"desc\":\"Hyper + U move up conversation (Cmd+Option+Up)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^com\\.automattic\\.beeper\\.desktop$"
+                      "com.automattic.beeper.desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1776,14 +1891,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Beeper: Hyper + I move down conversation (Cmd+Option+Down)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"beeper:hyper+i\",\"type\":\"key\",\"apps\":[\"beeper\"],\"mods\":[\"hyper\"],\"key\":\"i\",\"optional_any\":false,\"desc\":\"Hyper + I move down conversation (Cmd+Option+Down)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^com\\.automattic\\.beeper\\.desktop$"
+                      "com.automattic.beeper.desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1817,14 +1932,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Signal: Hyper + U move up conversation (Option+Up)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"signal:hyper+u\",\"type\":\"key\",\"apps\":[\"signal\"],\"mods\":[\"hyper\"],\"key\":\"u\",\"optional_any\":false,\"desc\":\"Hyper + U move up conversation (Option+Up)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.whispersystems\\.signal-desktop"
+                      "org.whispersystems.signal-desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1853,14 +1968,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Signal: Hyper + I move down conversation (Option+Down)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"signal:hyper+i\",\"type\":\"key\",\"apps\":[\"signal\"],\"mods\":[\"hyper\"],\"key\":\"i\",\"optional_any\":false,\"desc\":\"Hyper + I move down conversation (Option+Down)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.whispersystems\\.signal-desktop"
+                      "org.whispersystems.signal-desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1893,14 +2008,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Signal: Cmd + E archives current chat and moves to next' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"signal:left_command+e\",\"type\":\"key\",\"apps\":[\"signal\"],\"mods\":[\"left_command\"],\"key\":\"e\",\"optional_any\":false,\"desc\":\"Cmd + E archives current chat and moves to next\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.whispersystems\\.signal-desktop"
+                      "org.whispersystems.signal-desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -1926,21 +2041,21 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Signal: Cmd + K starts new chat (Cmd+N)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"signal:left_command+k\",\"type\":\"key\",\"apps\":[\"signal\"],\"mods\":[\"left_command\"],\"key\":\"k\",\"optional_any\":false,\"desc\":\"Cmd + K starts new chat (Cmd+N)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.whispersystems\\.signal-desktop"
+                      "org.whispersystems.signal-desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
                 ]
               },
               {
-                "description": "Signal: Cmd + Shift + Enter select chat",
+                "description": "Signal: Cmd + Shift + Enter select contact chat",
                 "from": {
                   "key_code": "return_or_enter",
                   "modifiers": {
@@ -1985,14 +2100,66 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Signal: Cmd + Shift + Enter select chat' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"signal:left_command+left_shift+return_or_enter\",\"type\":\"key\",\"apps\":[\"signal\"],\"mods\":[\"left_command\",\"left_shift\"],\"key\":\"return_or_enter\",\"optional_any\":false,\"desc\":\"Cmd + Shift + Enter select contact chat\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.whispersystems\\.signal-desktop"
+                      "org.whispersystems.signal-desktop"
+                    ],
+                    "type": "frontmost_application_if"
+                  }
+                ]
+              },
+              {
+                "description": "Signal: Cmd + Shift + Enter select direct chat",
+                "from": {
+                  "key_code": "return_or_enter",
+                  "modifiers": {
+                    "mandatory": [
+                      "left_option",
+                      "left_shift"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "return_or_enter"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "return_or_enter"
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"signal:left_option+left_shift+return_or_enter\",\"type\":\"key\",\"apps\":[\"signal\"],\"mods\":[\"left_option\",\"left_shift\"],\"key\":\"return_or_enter\",\"optional_any\":false,\"desc\":\"Cmd + Shift + Enter select direct chat\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "org.whispersystems.signal-desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -2050,14 +2217,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Signal: Cmd + Shift + = react to last message' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"signal:left_command+left_shift+equal_sign\",\"type\":\"key\",\"apps\":[\"signal\"],\"mods\":[\"left_command\",\"left_shift\"],\"key\":\"equal_sign\",\"optional_any\":false,\"desc\":\"Cmd + Shift + = react to last message\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.whispersystems\\.signal-desktop"
+                      "org.whispersystems.signal-desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -2125,14 +2292,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Signal: Cmd + Shift + r replies to last message' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"signal:left_command+left_shift+r\",\"type\":\"key\",\"apps\":[\"signal\"],\"mods\":[\"left_command\",\"left_shift\"],\"key\":\"r\",\"optional_any\":false,\"desc\":\"Cmd + Shift + r replies to last message\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.whispersystems\\.signal-desktop"
+                      "org.whispersystems.signal-desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -2190,19 +2357,39 @@
                     "hold_down_milliseconds": 50
                   },
                   {
+                    "key_code": "tab",
+                    "modifiers": [
+                      "left_shift"
+                    ]
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab",
+                    "modifiers": [
+                      "left_shift"
+                    ]
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
                     "key_code": "return_or_enter"
                   }
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Signal: Command + O opens link' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"signal:left_command+o\",\"type\":\"key\",\"apps\":[\"signal\"],\"mods\":[\"left_command\"],\"key\":\"o\",\"optional_any\":false,\"desc\":\"Command + O opens link\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.whispersystems\\.signal-desktop"
+                      "org.whispersystems.signal-desktop"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -2236,14 +2423,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Godspeed: Hyper + U move up (Option+P)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"godspeed:hyper+u\",\"type\":\"key\",\"apps\":[\"godspeed\"],\"mods\":[\"hyper\"],\"key\":\"u\",\"optional_any\":false,\"desc\":\"Hyper + U move up (Option+P)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^com\\.godspeedapp\\.Godspeed"
+                      "com.godspeedapp.Godspeed"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -2272,14 +2459,45 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Godspeed: Hyper + I move down (Option+N)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"godspeed:hyper+i\",\"type\":\"key\",\"apps\":[\"godspeed\"],\"mods\":[\"hyper\"],\"key\":\"i\",\"optional_any\":false,\"desc\":\"Hyper + I move down (Option+N)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^com\\.godspeedapp\\.Godspeed"
+                      "com.godspeedapp.Godspeed"
+                    ],
+                    "type": "frontmost_application_if"
+                  }
+                ]
+              },
+              {
+                "description": "Godspeed: Command + q hides application",
+                "from": {
+                  "key_code": "q",
+                  "modifiers": {
+                    "mandatory": [
+                      "command"
+                    ]
+                  }
+                },
+                "to": {
+                  "key_code": "h",
+                  "modifiers": [
+                    "command"
+                  ]
+                },
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"godspeed:command+q\",\"type\":\"key\",\"apps\":[\"godspeed\"],\"mods\":[\"command\"],\"key\":\"q\",\"optional_any\":false,\"desc\":\"Command + q hides application\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "com.godspeedapp.Godspeed"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -2302,14 +2520,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'VLC: Z skips backward (Left arrow)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"vlc:z\",\"type\":\"key\",\"apps\":[\"vlc\"],\"mods\":[],\"key\":\"z\",\"optional_any\":false,\"desc\":\"Z skips backward (Left arrow)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.videolan\\.vlc$"
+                      "org.videolan.vlc"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -2327,14 +2545,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'VLC: W toggles playback (Space)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"vlc:w\",\"type\":\"key\",\"apps\":[\"vlc\"],\"mods\":[],\"key\":\"w\",\"optional_any\":false,\"desc\":\"W toggles playback (Space)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.videolan\\.vlc$"
+                      "org.videolan.vlc"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -2352,14 +2570,14 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'VLC: X skips forward (Right arrow)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"vlc:x\",\"type\":\"key\",\"apps\":[\"vlc\"],\"mods\":[],\"key\":\"x\",\"optional_any\":false,\"desc\":\"X skips forward (Right arrow)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic",
                 "conditions": [
                   {
                     "bundle_identifiers": [
-                      "^org\\.videolan\\.vlc$"
+                      "org.videolan.vlc"
                     ],
                     "type": "frontmost_application_if"
                   }
@@ -2371,18 +2589,13 @@
             "description": "App-Specific: Safari",
             "manipulators": [
               {
-                "description": "Disable Escape as exit fullscreen in Safari",
+                "description": "Safari: Disable Escape as exit fullscreen",
                 "manipulators": [
                   {
                     "from": {
                       "key_code": "escape"
                     },
                     "to": [],
-                    "to_after_key_up": [
-                      {
-                        "shell_command": "echo $(date):: '' >> $HOME/.local/share/karabiner/history"
-                      }
-                    ],
                     "type": "basic"
                   }
                 ],
@@ -2424,7 +2637,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + U: Previous tab (Cmd+Option+Left)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+u\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"u\",\"optional_any\":false,\"desc\":\"Hyper + U: Previous tab (Cmd+Option+Left)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -2453,7 +2666,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + I: Next tab (Cmd+Option+Right)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+i\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"i\",\"optional_any\":false,\"desc\":\"Hyper + I: Next tab (Cmd+Option+Right)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -2479,7 +2692,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + Cmd +  U: Play/Pause' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+left_command+u\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\",\"left_command\"],\"key\":\"u\",\"optional_any\":false,\"desc\":\"Hyper + Cmd +  U: Play/Pause\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -2507,7 +2720,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + ;: Jump to last tab (Cmd+9)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+semicolon\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"semicolon\",\"optional_any\":false,\"desc\":\"Hyper + ;: Jump to last tab (Cmd+9)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -2535,7 +2748,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Hyper + D: Close current tab (Cmd+W)' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"global:hyper+d\",\"type\":\"key\",\"apps\":[],\"mods\":[\"hyper\"],\"key\":\"d\",\"optional_any\":false,\"desc\":\"Hyper + D: Close current tab (Cmd+W)\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "type": "basic"
@@ -2564,7 +2777,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: j' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:j\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"j\",\"optional_any\":true,\"desc\":\"Mouse key: j\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -2600,7 +2813,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: j' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:j\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"j\",\"optional_any\":true,\"desc\":\"Mouse key: j\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -2676,7 +2889,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: j' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&j\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&j\",\"optional_any\":true,\"desc\":\"Mouse chord: j\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -2703,7 +2916,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: k' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:k\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"k\",\"optional_any\":true,\"desc\":\"Mouse key: k\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -2739,7 +2952,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: k' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:k\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"k\",\"optional_any\":true,\"desc\":\"Mouse key: k\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -2815,7 +3028,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: k' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&k\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&k\",\"optional_any\":true,\"desc\":\"Mouse chord: k\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -2842,7 +3055,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: h' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:h\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"h\",\"optional_any\":true,\"desc\":\"Mouse key: h\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -2878,7 +3091,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: h' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:h\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"h\",\"optional_any\":true,\"desc\":\"Mouse key: h\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -2954,7 +3167,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: h' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&h\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&h\",\"optional_any\":true,\"desc\":\"Mouse chord: h\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -2981,7 +3194,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: l' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:l\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"l\",\"optional_any\":true,\"desc\":\"Mouse key: l\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3017,7 +3230,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: l' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:l\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"l\",\"optional_any\":true,\"desc\":\"Mouse key: l\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3093,7 +3306,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: l' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&l\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&l\",\"optional_any\":true,\"desc\":\"Mouse chord: l\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -3118,7 +3331,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: v' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:v\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"v\",\"optional_any\":true,\"desc\":\"Mouse key: v\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3192,7 +3405,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: v' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&v\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&v\",\"optional_any\":true,\"desc\":\"Mouse chord: v\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -3217,7 +3430,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: b' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:b\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"b\",\"optional_any\":true,\"desc\":\"Mouse key: b\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3291,7 +3504,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: b' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&b\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&b\",\"optional_any\":true,\"desc\":\"Mouse chord: b\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -3316,7 +3529,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: n' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:n\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"n\",\"optional_any\":true,\"desc\":\"Mouse key: n\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3390,7 +3603,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: n' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&n\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&n\",\"optional_any\":true,\"desc\":\"Mouse chord: n\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -3418,7 +3631,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: s' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:s\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"s\",\"optional_any\":true,\"desc\":\"Mouse key: s\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3495,7 +3708,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: s' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&s\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&s\",\"optional_any\":true,\"desc\":\"Mouse chord: s\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -3522,7 +3735,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: f' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:f\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"f\",\"optional_any\":true,\"desc\":\"Mouse key: f\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3598,7 +3811,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: f' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&f\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&f\",\"optional_any\":true,\"desc\":\"Mouse chord: f\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -3625,7 +3838,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: g' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:g\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"g\",\"optional_any\":true,\"desc\":\"Mouse key: g\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3701,7 +3914,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: g' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&g\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&g\",\"optional_any\":true,\"desc\":\"Mouse chord: g\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -3731,7 +3944,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: u' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:u\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"u\",\"optional_any\":true,\"desc\":\"Mouse key: u\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3810,7 +4023,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: u' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&u\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&u\",\"optional_any\":true,\"desc\":\"Mouse chord: u\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -3841,7 +4054,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: i' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:i\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"i\",\"optional_any\":true,\"desc\":\"Mouse key: i\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -3921,7 +4134,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: i' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&i\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&i\",\"optional_any\":true,\"desc\":\"Mouse chord: i\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -3952,7 +4165,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: o' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:o\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"o\",\"optional_any\":true,\"desc\":\"Mouse key: o\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -4032,7 +4245,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: o' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&o\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&o\",\"optional_any\":true,\"desc\":\"Mouse chord: o\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -4063,7 +4276,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse key: p' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:p\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"p\",\"optional_any\":true,\"desc\":\"Mouse key: p\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "conditions": [
@@ -4143,7 +4356,7 @@
                 ],
                 "to_after_key_up": [
                   {
-                    "shell_command": "echo $(date):: 'Mouse chord: p' >> $HOME/.local/share/karabiner/history"
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"mouse:q&p\",\"type\":\"mouse\",\"apps\":[],\"mods\":[],\"key\":\"q&p\",\"optional_any\":true,\"desc\":\"Mouse chord: p\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
                   }
                 ],
                 "parameters": {
@@ -4333,6 +4546,192 @@
                 "to": [
                   {
                     "key_code": "0"
+                  }
+                ],
+                "type": "basic"
+              }
+            ]
+          },
+          {
+            "description": "Leader: Double Command",
+            "manipulators": [
+              {
+                "description": "Leader: Double Command: start",
+                "from": {
+                  "simultaneous": [
+                    {
+                      "key_code": "left_command"
+                    },
+                    {
+                      "key_code": "right_command"
+                    }
+                  ],
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "leader_left_command_right_command",
+                      "value": 1
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "leader_left_command_right_command",
+                      "text": "Leader: Double Command…",
+                      "duration_milliseconds": 1500
+                    }
+                  }
+                ],
+                "to_delayed_action": {
+                  "to_if_invoked": [
+                    {
+                      "set_variable": {
+                        "name": "leader_left_command_right_command",
+                        "value": 0
+                      }
+                    },
+                    {
+                      "set_notification_message": {
+                        "id": "leader_left_command_right_command",
+                        "text": "",
+                        "duration_milliseconds": 2000
+                      }
+                    }
+                  ],
+                  "to_if_canceled": []
+                },
+                "parameters": {
+                  "basic.to_delayed_action_delay_milliseconds": 1500
+                },
+                "type": "basic"
+              },
+              {
+                "description": "Leader: Double Command:W: Open Zen",
+                "from": {
+                  "key_code": "w",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "software_function": {
+                      "open_application": {
+                        "file_path": "/Applications/Zen.app"
+                      }
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "leader_left_command_right_command",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "leader_left_command_right_command",
+                      "text": "",
+                      "duration_milliseconds": 2000
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"leader:left_command&right_command>w\",\"type\":\"leader\",\"apps\":[],\"mods\":[],\"key\":\"w\",\"optional_any\":false,\"desc\":\"Open Zen\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic",
+                "conditions": [
+                  {
+                    "name": "leader_left_command_right_command",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "description": "Leader: Double Command:O: Open Obsidian",
+                "from": {
+                  "key_code": "o",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "software_function": {
+                      "open_application": {
+                        "file_path": "/Applications/Obsidian.app"
+                      }
+                    }
+                  },
+                  {
+                    "set_variable": {
+                      "name": "leader_left_command_right_command",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "leader_left_command_right_command",
+                      "text": "",
+                      "duration_milliseconds": 2000
+                    }
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"leader:left_command&right_command>o\",\"type\":\"leader\",\"apps\":[],\"mods\":[],\"key\":\"o\",\"optional_any\":false,\"desc\":\"Open Obsidian\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic",
+                "conditions": [
+                  {
+                    "name": "leader_left_command_right_command",
+                    "type": "variable_if",
+                    "value": 1
+                  }
+                ]
+              },
+              {
+                "description": "Leader: Double Command: cancel",
+                "from": {
+                  "any": "key_code",
+                  "modifiers": {
+                    "optional": [
+                      "any"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "set_variable": {
+                      "name": "leader_left_command_right_command",
+                      "value": 0
+                    }
+                  },
+                  {
+                    "set_notification_message": {
+                      "id": "leader_left_command_right_command",
+                      "text": "",
+                      "duration_milliseconds": 2000
+                    }
+                  }
+                ],
+                "conditions": [
+                  {
+                    "name": "leader_left_command_right_command",
+                    "type": "variable_if",
+                    "value": 1
                   }
                 ],
                 "type": "basic"
