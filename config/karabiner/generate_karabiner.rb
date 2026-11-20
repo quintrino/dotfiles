@@ -288,9 +288,10 @@ end
 # come from a single reading of the clock, then the fields of the record. The record is quoted
 # for the shell here, so a description may contain any character.
 def history_command(record)
-  iso = %q(date -r "$now" +%Y-%m-%dT%H:%M:%S%z | sed -E 's/([0-9]{2})$/:\1/')
   fields = shell_quote(JSON.generate(record)[1..-2])
-  "now=$(date +%s); printf '{\"ts\":\"%s\",\"hts\":\"%s\",%s}\\n' \"$(#{iso})\" \"$(date -r \"$now\")\" #{fields} >> \"#{HISTORY_PATH}\""
+  clock = %q(t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??})
+  line = %q(printf '{"ts":"%s:%s","hts":"%s",%s}\n' "$off" "${iso#"$off"}" "${t#*|}")
+  "#{clock}; #{line} #{fields} >> \"#{HISTORY_PATH}\""
 end
 
 # Nothing is logged for a manipulator with no description, or with log: false.
