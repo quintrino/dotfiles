@@ -615,12 +615,13 @@ def rules
           basic('Hyper + 8: Spell correct via popclip', from: hyper('8'), to: [*to_key_then_wait('left_arrow', modifiers: ['right_option']), *to_key_then_wait('right_arrow', modifiers: ['right_option', 'right_shift']), to_key('u', modifiers: ['right_command', 'right_option', 'right_control'])])
         ]),
     rule('Hyper Key - Default Application Launchers', [
-          basic('Hyper + W: Open default browser (Zen)', from: hyper('w'), to: [open('Zen')]),
+          basic('Hyper + W: Open default browser (Vimma)', from: hyper('w'), to: [open('Vimma')]),
           basic('Hyper + E: Open email client (eM Client)', from: hyper('e'), to: [open('eM Client')]),
           basic('Hyper + T: Open default terminal (Alacritty)', from: hyper('t'), to: [open('Alacritty')]),
           basic('Hyper + O: Open Note Taker (Obsidian)', from: hyper('o'), to: [open('Obsidian')]),
           basic('Hyper + S: Open Work Messages (Slack)', from: hyper('s'), to: [open('Slack')]),
-          basic('Hyper + P: Open Password Manager (Bitwarden)', from: hyper('p'), to: [open('Bitwarden')])
+          basic('Hyper + P: Open Password Manager (Bitwarden)', from: hyper('p'), to: [open('Bitwarden')]),
+          basic('Hyper + B: Open Zen', from: hyper('b'), to: [open('Zen')]),
         ]),
     rule('Hyper+Cmd Key - Application Launchers', [
           basic('Hyper+Cmd + H: Open Homerow', from: cmd_hyper('h'), to: [to_key('space', modifiers: ['right_command', 'right_shift'])]),
