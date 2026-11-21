@@ -2,9 +2,11 @@
 
 bind \cy 'commandline -f accept-autosuggestion execute'
 # Alacritty Command + Enter to auto accept suggestion
-bind \ee 'e .; commandline -f repaint'
-# Alacritty Command + e Edit directory
 bind \ec 'cd (commandline -b); commandline -f repaint'
 # Alacritty Control + Option + C to cd into directory
-bind \cb backward-kill-line
+bind \cc 'if test -z (commandline -b); e .; commandline -f repaint; else; commandline -f cancel-commandline; e; end'
+# Alacritty Command + e Edit directory
+bind \e\cd 'commandline -r ""'
 # Alacritty Command + Backspace to delete full line
+bind \cd 'set -l b (commandline -b | string collect); if test -n "$b"; and test (commandline -C) -eq (string length -- $b); commandline -f cancel-commandline; else; commandline -f delete-or-exit; end'
+# Control + d with the cursor at the end of typed text cancels it and starts a new prompt, otherwise default delete-or-exit
