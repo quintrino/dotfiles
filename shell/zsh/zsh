@@ -42,5 +42,5 @@ for file in "$XDG_DATA_HOME/environment"; do
 done
 
 for file in "$XDG_DATA_HOME/zsh/environment"; do
-    source "$file"
+    [[ -f "$file" ]] && source "$file"
 done
