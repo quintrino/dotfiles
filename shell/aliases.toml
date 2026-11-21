@@ -191,6 +191,8 @@ nmain = 'zellij delete-session --force main'
 
 [base.variables.aliases.Docker]
 
+cs = 'colima start'
+css = 'colima stop'
 dcu = 'docker-compose up'
 
 [base.variables.aliases.Ruby]
