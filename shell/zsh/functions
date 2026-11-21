@@ -421,20 +421,24 @@ lc() {
 }
 
 smart_cd() {
-    local base_dir="$1"  # Change this to the actual path of your 'con' directory
-    cd $base_dir
+    local base_dir="$1"
     local partial="$2"
     local match
 
-    # Find the first matching directory
-    match=$(find "$base_dir" -maxdepth 1 -type d -name "$partial*" | head -n 1)
+    cd "$base_dir" || return
 
-    if [ -n "$match" ]; then
-        cd "$match"
-        echo "Changed to directory: $match"
-    else
-        echo "No matching directory found for '$partial'"
+    if [ -n "$partial" ]; then
+        # Case-insensitive prefix match on a subdirectory; -mindepth 1 stops the base directory matching itself
+        match=$(find "$base_dir" -mindepth 1 -maxdepth 1 -type d -iname "$partial*" | sort | head -n 1)
+
+        if [ -z "$match" ]; then
+            echo "No matching directory found for '$partial'"
+            return 1
+        fi
+        cd "$match" || return
     fi
+
+    echo "Changed to directory: $PWD"
 }
 
 run_organize() {
