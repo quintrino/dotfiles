@@ -252,11 +252,6 @@ function deploy_from_step() {
     install_zsh_defaults
   fi
 
-  if [ $stepNumber -le 8 ]
-  then
-    set_iterm_defaults
-  fi
-
   if [ $stepNumber -le 9 ]
   then
     configure_filetypes
