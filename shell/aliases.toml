@@ -39,6 +39,8 @@ efish = '$EDITOR $HOME/.config/fish/config.fish'
 
 as = 'aerospace'
 asr = 'aerospace reload-config'
+asl = 'aerospace list-windows --all --format "%{app-bundle-id} %{window-title}"'
+ase = 'cd $HOME/.dotfiles/config/aerospace/ && $EDITOR aerospace.toml'
 di = 'dua interactive'
 god = 'cd $XDG_DATA_HOME/godspeed-cli && bat cache'
 we = 'watchexec'
