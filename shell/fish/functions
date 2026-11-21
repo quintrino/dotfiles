@@ -294,6 +294,14 @@ function music
     yt-dlp -f bestaudio[ext=m4a] --restrict-filenames -o "%(title).180s.%(ext)s" "$argv"
 end
 
+function share
+    echo 'Switching to Proton/Public/Share'
+    cd $HOME/Proton/Public/Media
+    echo 'Downloading video using yt-dlp'
+    yt-dlp --restrict-filenames -o "%(webpage_url)s - %(title).180s.%(ext)s" "$argv"
+    open https://nick.wf/share
+end
+
 function logic
     echo -e "\033[1;31m If applied this commit will... \033[0m"
 end
