@@ -5,6 +5,9 @@ fish_add_path --global --move {{env_var 'HOMEBREW_PREFIX'}}/bin
 
 set fish_greeting
 
+# Autoload functions from $XDG_CONFIG_HOME/fish/autoload
+set --global fish_function_path $fish_function_path[1] $XDG_CONFIG_HOME/fish/autoload $fish_function_path[2..-1]
+
 for file in $XDG_DATA_HOME/environment/*
     source $file
 end

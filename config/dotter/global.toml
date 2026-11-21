@@ -13,6 +13,7 @@ depends = ["base"]
 [fish.files]
 "shell/fish/rc" = "$XDG_CONFIG_HOME/fish/config.fish"
 "shell/fish/plugins" = "$XDG_CONFIG_HOME/fish/fish_plugins"
+"shell/fish/autoload" = { target = "$XDG_CONFIG_HOME/fish/autoload/", type = "symbolic" }
 
 [bash.files]
 "shell/bash/bashrc" = "$XDG_CONFIG_HOME/bash/profile"
