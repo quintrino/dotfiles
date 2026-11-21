@@ -14,8 +14,7 @@ if [ -n "$1" ]; then
 fi
 
 if [ -n "$ZELLIJ" ]; then
-  export ZELLIJ_TAB_LOCK=CLAUDE
-  zellij_tab_rename start
+  zellij_tab_rename start CLAUDE
   # Put the normal directory-based tab name back however the session ends
   trap 'zellij_tab_rename stop "$dir"' EXIT
 fi

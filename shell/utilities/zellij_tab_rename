@@ -1,13 +1,15 @@
 #!/bin/sh
 # Rename the current Zellij tab, leaving it alone while sessions hold it under a locked name
-# ZELLIJ_TAB_LOCK is that name (e.g. CLAUDE); without it nothing is ever locked
-#   zellij_tab_rename start    count another session and mark the tab with ZELLIJ_TAB_LOCK
-#   zellij_tab_rename stop DIR drop a session; once none remain, name the tab after DIR
-#   zellij_tab_rename DIR      name the tab after DIR unless this pane or the tab is locked
+#   zellij_tab_rename start NAME  count another session and name the tab NAME, remembering NAME as locked
+#   zellij_tab_rename stop DIR    drop a session; once none remain, name the tab after DIR
+#   zellij_tab_rename DIR         name the tab after DIR unless this pane or the tab is locked
 
 [ -n "$ZELLIJ" ] || exit 0
 
-marker="${XDG_RUNTIME_DIR:-/tmp}/zellij-tab-lock-${ZELLIJ_SESSION_NAME}-${ZELLIJ_PANE_ID}"
+runtime="${XDG_RUNTIME_DIR:-/tmp}"
+marker="$runtime/zellij-tab-lock-${ZELLIJ_SESSION_NAME}-${ZELLIJ_PANE_ID}"
+# Locked names for the whole session, one per line, so any pane can recognise a locked tab
+names="$runtime/zellij-tab-lock-names-${ZELLIJ_SESSION_NAME}"
 
 name() {
   zellij action rename-tab "$(printf '%s' "$1" | sed "s|^$HOME|~|")" >/dev/null 2>&1
@@ -19,9 +21,10 @@ count() {
 
 case "$1" in
   start)
-    [ -n "$ZELLIJ_TAB_LOCK" ] || exit 0
+    [ -n "$2" ] || exit 0
     echo $(($(count) + 1)) > "$marker"
-    zellij action rename-tab "$ZELLIJ_TAB_LOCK" >/dev/null 2>&1
+    grep -qxF "$2" "$names" 2>/dev/null || echo "$2" >> "$names"
+    zellij action rename-tab "$2" >/dev/null 2>&1
     ;;
   stop)
     left=$(($(count) - 1))
@@ -35,7 +38,8 @@ case "$1" in
   *)
     # The marker is per pane, so a new pane in a locked tab must also check the tab's own name
     [ -e "$marker" ] && exit 0
-    [ -n "$ZELLIJ_TAB_LOCK" ] && zellij action current-tab-info 2>/dev/null | grep -qx "name: $ZELLIJ_TAB_LOCK" && exit 0
+    tab=$(zellij action current-tab-info 2>/dev/null | sed -n 's/^name: //p')
+    [ -n "$tab" ] && grep -qxF "$tab" "$names" 2>/dev/null && exit 0
     name "$1"
     ;;
 esac
