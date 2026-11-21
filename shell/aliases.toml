@@ -22,7 +22,7 @@ chm = 'chmod +x'
 
 [base.variables.aliases.Machine]
 
-pk = 'kill -9 $(ps aux | fzf --height 10% | awk "{print $2}")'
+pk = 'kill -9 $(ps aux | fzf --height 10% | awk "{print \$2}")'
 ip = 'ipconfig getifaddr en0 | tee /dev/tty | pbcopy'
 temp = 'sudo powermetrics --samplers smc | grep -i "CPU die temperature"'
 
