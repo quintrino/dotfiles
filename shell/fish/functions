@@ -526,19 +526,13 @@ function ruby_update
         printf "\033[1;33mRuby %s is available but not installed (latest installed: %s). Run mise_update.\033[0m\n" $latest "$installed"
     end
 
+    cd $XDG_CONFIG_HOME/ruby or return 1
     printf "\033[1;31mUpdating Ruby Gems \033[0m\n"
-    cd $XDG_CONFIG_HOME/ruby && gem update --system
-    printf "\033[1;31mGenerating Gemfile \033[0m\n"
-    cd $XDG_CONFIG_HOME/ruby && rm Gemfile
-    cd $XDG_CONFIG_HOME/ruby &&
-        echo "# frozen_string_literal: true\n" >>Gemfile &&
-        echo "source 'https://rubygems.org'\n" >>Gemfile &&
-        sed "s/^/gem '/" ~/.dotfiles/language/ruby/default-gems |
-        sed 's/$/'\''/g' >>Gemfile
+    gem update --system
     printf "\033[1;31mUpdating Bundler \033[0m\n"
-    cd $XDG_CONFIG_HOME/ruby && gem install bundler
+    gem install bundler
     printf "\033[1;31mUpdating Gems \033[0m\n"
-    cd $XDG_CONFIG_HOME/ruby && bundle update
+    bundle update --all
 end
 
 function brew_update
