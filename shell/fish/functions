@@ -9,14 +9,6 @@ function __tle_candidates
     end
 end
 
-function vs
-    if test $argv
-        code -a --goto $argv
-    else
-        code -a .
-    end
-end
-
 function e
     if test $argv
         $EDITOR $argv
@@ -74,10 +66,6 @@ function sw
     else
         git switch -
     end
-end
-
-function install_pg
-    gem install pg  -v '1.2.3' -- --with-pg-config=(asdf where postgres)"/bin/pg_config"
 end
 
 function gbf
@@ -163,12 +151,6 @@ end
 function alert
     eval "$argv"
     echo "$argv" | xargs -I {} osascript -e 'display alert "{} complete"'
-end
-
-function tmux_title
-  clear
-  tmux set-option -g pane-border-style "bg=blue,fg=white"
-  printf "\033]2;%s\033\\" "$argv"
 end
 
 function up
@@ -320,11 +302,6 @@ end
 function doctor_update
     printf "\033[1;31mBrew Doctor issues \033[0m\n"
     brew doctor
-end
-
-function fresh_update
-    printf "\033[1;31mUpdating Fresh \033[0m\n"
-    fresh up | rg -v "Current branch master is up to date."
 end
 
 function mise_update
