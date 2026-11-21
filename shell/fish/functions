@@ -189,6 +189,22 @@ function rup
     end
 end
 
+function ssh --wraps ssh --description 'ssh, naming the zellij tab after the host'
+    if not set -q ZELLIJ
+        command ssh $argv
+        return $status
+    end
+
+    set -l host (string replace -r '^.*@' '' -- $argv[-1])
+
+    zellij action rename-tab $host
+    command ssh $argv
+    set -l ssh_status $status
+
+    zellij action undo-rename-tab
+    return $ssh_status
+end
+
 function git_fzf_patch
     cd (git rev-parse --show-toplevel); or return
     set file (git status --porcelain | grep -E '^(M |MM| M|\?\?)' | cut -c4- | fzf --preview 'git diff --color=always {} 2>/dev/null; or cat {}')
