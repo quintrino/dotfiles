@@ -185,10 +185,6 @@ ug = 'cd $(git rev-parse --show-toplevel)'
 
 [base.variables.aliases.Multiplexer]
 
-tm = 'tmuxinator'
-tms = 'tmuxinator start'
-tmt = 'tmuxinator stop'
-ts = 'tmux choose-session'
 update = 'zellij --layout update'
 nup = 'zellij delete-session --force update'
 nmain = 'zellij delete-session --force main'
@@ -196,7 +192,6 @@ nmain = 'zellij delete-session --force main'
 [base.variables.aliases.Docker]
 
 dcu = 'docker-compose up'
-sup = 'vsplit_tab dcu && fs'
 
 [base.variables.aliases.Ruby]
 
