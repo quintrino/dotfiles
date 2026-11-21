@@ -179,6 +179,16 @@ function gl
     end
 end
 
+function rup
+    set d $PWD
+    set n (find $d -type f | wc -l | string trim)
+    echo "$d contains $n files"
+    read -l -P "Delete it? [y/N] " ans
+    if test "$ans" = y
+        cd .. && rm -rf $d
+    end
+end
+
 function git_fzf_patch
     cd (git rev-parse --show-toplevel); or return
     set file (git status --porcelain | grep -E '^(M |MM| M|\?\?)' | cut -c4- | fzf --preview 'git diff --color=always {} 2>/dev/null; or cat {}')
