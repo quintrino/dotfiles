@@ -386,8 +386,15 @@ convert_docx_to_md() {
 }
 
 ds_store_remove() {
-  fd --hidden '.DS_Store'
-  fd --hidden '.DS_Store' | tr \\n \\0 | xargs -0 rm
+  # In $HOME, limit the depth (and skip Library and .Trash) unless --full is passed
+  local depth_args=()
+  if [[ "$PWD" == "$HOME" && "$*" != *--full* ]]; then
+    depth_args=(-maxdepth 3)
+  fi
+
+  find . "${depth_args[@]}" \
+    \( -path "./Library" -o -path "./.Trash" \) -prune \
+    -o -name ".DS_Store" -type f -print -exec rm {} +
 }
 
 quote() {
