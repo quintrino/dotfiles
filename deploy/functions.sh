@@ -63,7 +63,7 @@ function install_config_folders() {
 function install_zsh_defaults() {
   printf "\033[1;31mSetting Default Shell \033[0m\n"
   [ -f "$HOME/.local/share/zsh/zshrc" ] || echo '#!/bin/zsh' >> "$HOME/.local/share/zsh/zshrc"
-  eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+  source_brew
   echo "$(which zsh)" | sudo tee -a /etc/shells # Set brew zsh as acceptable shell choice
   chsh -s $(which zsh) # Set shell to brew zsh
 }
@@ -71,7 +71,7 @@ function install_zsh_defaults() {
 function install_config_files() {
   printf "\033[1;31mInstall Config Files \033[0m\n"
 
-  /usr/local/opt/dotter/bin/dotter \
+  dotter \
     --global-config $HOME/.dotfiles/config/dotter/global.toml \
     --local-config $HOME/.dotfiles/config/dotter/local.toml \
     --cache-file $XDG_CACHE_HOME/dotter.toml \
