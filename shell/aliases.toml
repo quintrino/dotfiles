@@ -123,6 +123,7 @@ add = 'git_track_untracked && git add --patch && git_untrack_new_blank && git st
 logic = 'echo -e "\033[1;31m If applied this commit will... \033[0m"'
 force-push = 'git push origin HEAD --force-with-lease'
 lh = 'lefthook'
+weg = 'watchexec --no-default-ignore -i "**/.git/index.lock" git status --short'
 afp = 'amend && force-push'
 fix = 'git switch -c fix/'
 fea = 'git switch -c feature/'
