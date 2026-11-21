@@ -1,0 +1,23 @@
+#!/bin/sh
+# Run Claude Code in its container, marking the Zellij tab as CLAUDE while it runs
+#   container-claude [DIR]    DIR, if given, is exported as PROJECT_DIR for the container
+
+dir=$PWD
+
+if [ -n "$1" ]; then
+  if [ ! -d "$1" ]; then
+    echo "container-claude: $1 is not a directory" >&2
+    exit 1
+  fi
+  PROJECT_DIR=$(cd "$1" && pwd)
+  export PROJECT_DIR
+fi
+
+if [ -n "$ZELLIJ" ]; then
+  export ZELLIJ_TAB_LOCK=CLAUDE
+  zellij_tab_rename start
+  # Put the normal directory-based tab name back however the session ends
+  trap 'zellij_tab_rename stop "$dir"' EXIT
+fi
+
+colima start && cd "$HOME/Developer/containers/claude" && docker compose run --rm claude
