@@ -8,8 +8,8 @@
       "ignore" : "never"
     },
     {
-      "bundleID" : "com.jins.naivechat",
-      "hide" : "always",
+      "bundleID" : "com.stonerl.Thaw",
+      "hide" : "whenNoWindows",
       "ignore" : "never"
     }
   ],
