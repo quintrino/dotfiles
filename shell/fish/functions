@@ -10,7 +10,7 @@ function __tle_candidates
 end
 
 function e
-    if test $argv
+    if set -q argv[1]
         $EDITOR $argv
     else
         $EDITOR .
@@ -34,13 +34,13 @@ function g
         git $argv
     else
         git status --short
-        git diff --shortstat | grep -v "EMPTY"
+        git diff --shortstat | grep -v EMPTY
     end
 end
 
 function gl
-    if test $argv
-        git --no-pager log --oneline -$argv
+    if set -q argv[1]
+        git --no-pager log --oneline -$argv[1]
     else
         git --no-pager log --oneline -1
     end
@@ -69,8 +69,8 @@ function sw
 end
 
 function gbf
-  set branch (git branch -vv | fzf --preview 'git diff master..{2}')
-  git checkout (echo $branch | awk '{print $1}')
+    set branch (git branch -vv | fzf --preview 'git diff master..{2}')
+    git checkout (echo $branch | awk '{print $1}')
 end
 
 function gbc
@@ -91,9 +91,8 @@ function gcf
     git commit --fixup="$argv"; and env GIT_SEQUENCE_EDITOR=true git rebase --autosquash --autostash "$argv"^ -i
 end
 
-
 function evs
-        env | fzf --height 10%
+    env | fzf --height 10%
 end
 
 function ff
@@ -136,15 +135,15 @@ function music
 end
 
 function logic
-     echo -e "\033[1;31m If applied this commit will... \033[0m"
+    echo -e "\033[1;31m If applied this commit will... \033[0m"
 end
 
 function stop
-    if test -z $argv
+    if not set -q argv[1]
         echo "No port provided, killing port 3000 "
         kill -9 (lsof -i tcp:3000 -t)
     else
-        kill -9 (lsof -i tcp:$argv -t)
+        kill -9 (lsof -i tcp:$argv[1] -t)
     end
 end
 
@@ -197,9 +196,10 @@ function freak
 end
 
 function smart_cd
-    set base_dir "$argv[1]"  # Change this to the actual path of your 'con' directory
-    cd $base_dir
-    set partial $argv[2]
+    set base_dir "$argv[1]"
+    set partial "$argv[2]"
+
+    cd $base_dir; or return
 
     if test -n "$partial"
         set matches (find $base_dir -maxdepth 1 -type d -name "$partial*")
@@ -220,24 +220,30 @@ function ef
         set fzf_file (fd | fzf --height 20%)
     end
     if test $status -eq 0
-        eval $EDITOR "$fzf_file"
+        $EDITOR $fzf_file
     end
 end
 
 function ds_store_remove
-    find . -path "./Library" -prune -o -name ".DS_Store" -type f -print0
-    find . -path "./Library" -prune -o -name ".DS_Store" -type f -print0 | xargs -0 rm
+    set -l depth_args
+    if test "$PWD" = "$HOME"; and not contains -- --full $argv
+        set depth_args -maxdepth 3
+    end
+
+    find . $depth_args \
+        \( -path "./Library" -o -path "./.Trash" \) -prune \
+        -o -name ".DS_Store" -type f -print -exec rm {} +
 end
 
 function dotter_update
-  cd $HOME/.dotfiles
-  dotter \
-    --global-config $HOME/.dotfiles/config/dotter/global.toml \
-    --local-config $HOME/.dotfiles/config/dotter/local.toml \
-    --cache-file $XDG_CACHE_HOME/dotter.toml \
-    --cache-directory $XDG_CACHE_HOME/dotter/ \
-    --post-deploy $HOME/.dotfiles/config/dotter/post_deploy.sh \
-    --verbose
+    cd $HOME/.dotfiles
+    dotter \
+        --global-config $HOME/.dotfiles/config/dotter/global.toml \
+        --local-config $HOME/.dotfiles/config/dotter/local.toml \
+        --cache-file $XDG_CACHE_HOME/dotter.toml \
+        --cache-directory $XDG_CACHE_HOME/dotter/ \
+        --post-deploy $HOME/.dotfiles/config/dotter/post_deploy.sh \
+        --verbose $argv
 end
 
 function show_path
