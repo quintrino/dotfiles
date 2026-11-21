@@ -19,7 +19,7 @@ function e
 end
 
 function z
-    if test $argv
+    if set -q argv[1]
         zed $argv
     else
         zed .
@@ -48,6 +48,7 @@ function gl
 end
 
 function git_fzf_patch
+    cd (git rev-parse --show-toplevel); or return
     set file (git status --porcelain | grep -E '^(M |MM| M|\?\?)' | cut -c4- | fzf --preview 'git diff --color=always {} 2>/dev/null; or cat {}')
     if test -z "$file"
         return
@@ -154,15 +155,15 @@ function alert
 end
 
 function up
-  if test -z $argv
-    cd ..
-  else if string match -qr '^[0-9]+$' $argv[1]
-    for i in (seq 1 $argv[1])
+    if test -z $argv
         cd ..
+    else if string match -qr '^[0-9]+$' $argv[1]
+        for i in (seq 1 $argv[1])
+            cd ..
+        end
+    else
+        echo "Usage: Provide a number of directories to go up. Defaults to 1"
     end
-  else
-    echo "Usage: Provide a number of directories to go up. Defaults to 1"
-  end
 end
 
 function mise_cleanse
@@ -203,15 +204,16 @@ function smart_cd
     cd $base_dir; or return
 
     if test -n "$partial"
-        set matches (find $base_dir -maxdepth 1 -type d -name "$partial*")
-        if test (count $matches) -gt 0
-            cd $matches[1]
-            echo "Changed to directory: $matches[1]"
-        else
+        # Case-insensitive prefix match on a subdirectory; -mindepth 1 stops the base directory matching itself
+        set matches (find $base_dir -mindepth 1 -maxdepth 1 -type d -iname "$partial*" | sort)
+        if test (count $matches) -eq 0
             echo "No matching directory found for '$partial'"
+            return 1
         end
-    else
+        cd $matches[1]; or return
     end
+
+    echo "Changed to directory: $PWD"
 end
 
 function ef
