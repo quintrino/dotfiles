@@ -146,6 +146,14 @@ function countdown
     end
 end
 
+function colour_test --description 'Print the 256 terminal colours with sample text'
+    set -l text "Speak of the Wolf and he is at your door."
+    set -q argv[1]; and set text "$argv"
+    for code in (seq 0 255)
+        printf '\e[38;5;%dm%d:  %s\e[0m\n' $code $code $text
+    end
+end
+
 function g
     if not git rev-parse --is-inside-work-tree >/dev/null 2>/dev/null
         echo (pwd) "is not a git repo"
