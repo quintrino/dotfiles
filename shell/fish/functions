@@ -1,3 +1,4 @@
+#!/usr/bin/env fish
 function __tle_candidates
     set -l tldr_dir "$XDG_CONFIG_HOME/teeldear/pages"
     for f in $tldr_dir/*.page.md $tldr_dir/*.patch.md
