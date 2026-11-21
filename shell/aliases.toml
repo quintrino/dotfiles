@@ -18,6 +18,7 @@ rmf = 'rm -rf'
 t = 'touch'
 tree = 'eza --tree --all --icons --level=3'
 copy = 'pbcopy <'
+chm = 'chmod +x'
 
 [base.variables.aliases.Machine]
 
