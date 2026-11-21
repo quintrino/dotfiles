@@ -35,6 +35,7 @@ depends = ["base"]
 "config/organize/config.yaml" = "$XDG_CONFIG_HOME/organize/config.yaml"
 "config/aerospace/aerospace.toml" = "$XDG_CONFIG_HOME/aerospace/aerospace.toml"
 "config/starship/starship" = "$XDG_CONFIG_HOME/starship.toml"
+"config/vimma/config.toml" = "$XDG_CONFIG_HOME/vimma/config.toml"
 "config/alacritty/alacritty.toml" = "$XDG_CONFIG_HOME/alacritty/alacritty.toml"
 "config/beeminder/bmndrrc" = "$XDG_CONFIG_HOME/.bmndrrc"
 "config/exercism/user.json" = "$XDG_CONFIG_HOME/exercism/user.json"
