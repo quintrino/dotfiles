@@ -10,3 +10,5 @@ bind \e\cd 'commandline -r ""'
 # Alacritty Command + Backspace to delete full line
 bind \cd 'set -l b (commandline -b | string collect); if test -n "$b"; and test (commandline -C) -eq (string length -- $b); commandline -f cancel-commandline; else; commandline -f delete-or-exit; end'
 # Control + d with the cursor at the end of typed text cancels it and starts a new prompt, otherwise default delete-or-exit
+bind \cf _fzf_search_directory
+# Control + f fuzzy finds files, same as zsh (fzf.fish plugin's directory search)
