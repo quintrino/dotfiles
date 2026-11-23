@@ -22,6 +22,7 @@ APP_NAMES = {
   'org.alacritty' => { name: 'alacritty', label: 'Alacritty' },
   'md.obsidian' => { name: 'obsidian', label: 'Obsidian' },
   'app.zen-browser.zen' => { name: 'zen', label: 'Zen' },
+  'dev.vimma.browser' => { name: 'vimma', label: 'Vimma' },
   'com.automattic.beeper.desktop' => { name: 'beeper', label: 'Beeper' },
   'org.whispersystems.signal-desktop' => { name: 'signal', label: 'Signal' },
   'com.godspeedapp.Godspeed' => { name: 'godspeed', label: 'Godspeed' },
@@ -654,6 +655,9 @@ def rules
           basic('Hyper+Cmd + J: End of File', from: cmd_hyper('j'), to: [to_key('end', modifiers: ['left_command'])])
         ]),
     app_specific_rule('App-Specific: Zen Browser', 'app.zen-browser.zen', [
+          basic('Cmd + Shift + P select and paste top Proton Pass result', from: from_key('p', mandatory: ['left_shift', 'left_command']), to: [*to_tab_then_wait(12), *to_key_then_wait('return_or_enter'), *to_key_then_wait('escape'), to_key('v', modifiers: ['command'])])
+        ]),
+    app_specific_rule('App-Specific: Vimma Browser', 'dev.vimma.browser', [
           basic('Cmd + Shift + P select and paste top Proton Pass result', from: from_key('p', mandatory: ['left_shift', 'left_command']), to: [*to_tab_then_wait(12), *to_key_then_wait('return_or_enter'), *to_key_then_wait('escape'), to_key('v', modifiers: ['command'])])
         ]),
     app_specific_rule('App-Specific: Beeper', 'com.automattic.beeper.desktop',  [

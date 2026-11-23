@@ -1828,6 +1828,143 @@
             ]
           },
           {
+            "description": "App-Specific: Vimma Browser",
+            "manipulators": [
+              {
+                "description": "Vimma: Cmd + Shift + P select and paste top Proton Pass result",
+                "from": {
+                  "key_code": "p",
+                  "modifiers": {
+                    "mandatory": [
+                      "left_shift",
+                      "left_command"
+                    ]
+                  }
+                },
+                "to": [
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "tab"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "return_or_enter"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "escape"
+                  },
+                  {
+                    "key_code": "vk_none",
+                    "hold_down_milliseconds": 50
+                  },
+                  {
+                    "key_code": "v",
+                    "modifiers": [
+                      "command"
+                    ]
+                  }
+                ],
+                "to_after_key_up": [
+                  {
+                    "shell_command": "t=$(date '+%Y-%m-%dT%H:%M:%S%z|%a %b %e %T %Z %Y'); iso=${t%%|*}; off=${iso%??}; printf '{\"ts\":\"%s:%s\",\"hts\":\"%s\",%s}\\n' \"$off\" \"${iso#\"$off\"}\" \"${t#*|}\" '\"id\":\"vimma:left_command+left_shift+p\",\"type\":\"key\",\"apps\":[\"vimma\"],\"mods\":[\"left_command\",\"left_shift\"],\"key\":\"p\",\"optional_any\":false,\"desc\":\"Cmd + Shift + P select and paste top Proton Pass result\"' >> \"$HOME/.local/share/karabiner/history.jsonl\""
+                  }
+                ],
+                "type": "basic",
+                "conditions": [
+                  {
+                    "bundle_identifiers": [
+                      "dev.vimma.browser"
+                    ],
+                    "type": "frontmost_application_if"
+                  }
+                ]
+              }
+            ]
+          },
+          {
             "description": "App-Specific: Beeper",
             "manipulators": [
               {
